@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Concentric solutions of the interior Bernoulli problem for the fractional Laplacian in a ball"
+  description: >-
+    For 0 < s < 1 and a ball in dimension d >= 2, the number of solutions (K, u) of the interior Bernoulli problem for
+    the fractional Laplacian, among balls K with the same centre, is 0, 1 or 2 according to whether the level is below,
+    at or above a positive threshold.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.AP]
+  msc2020: [35R35, 35R11, 35B32]
+
+sources:
+  - title: "Informal proof generated with the AI system Astra 6.3 (unpublished note)"
+    type: other
+    relationship: adapts
+    note: >-
+      The series for the potential and the convexity follow Sections 1 to 3 of the note. The formal proof does not assume
+      Poisson kernels; it proves harmonicity from the singular integral. Sections 4 to 6 of the note, which claim that
+      every solution is concentric, are not formalized.
+  - title: "On the interior Bernoulli free boundary problem for the fractional Laplacian on an interval"
+    type: paper
+    relationship: background
+    url: "https://doi.org/10.1007/s13348-023-00417-5"
+    note: "T. Kulczycki and J. Wszola. Source of the problem; Conjecture 5.2 concerns balls."
+  - title: "Exact multiplicity for the interior Bernoulli problem for the fractional Laplacian on an interval"
+    type: paper
+    relationship: background
+    url: "https://doi.org/10.5281/zenodo.25469805"
+    note: "H. Wu and Z. Wang (21 December 2026). The case of an interval; leaves the case of a ball open."
+
+status:
+  scope: >-
+    Existence, uniqueness and exact number of solutions among balls K with the centre of the given ball, for all d >= 2
+    and 0 < s < 1. The conjecture allows every connected open K with C^1 boundary; that every solution is concentric is
+    not proved here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "Astra"
+      tool_setup: "AI-generated theorems and informal proof"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Informal proof completed; Lean definitions, statements, and proofs; literature check;
+        preparation of the Challenge, Solution, and metadata files
+  notes: >-
+    The theorems, the proofs, the Lean code, and this documentation were produced primarily by AI systems
+    at the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    K is restricted to balls with the centre of the given ball, whereas the conjecture allows all connected open sets with
+    C^1 boundary. The fractional Laplacian is the pointwise principal value integral over the whole space, without its
+    positive normalizing constant, which is irrelevant for the equation with right-hand side 0. The note claims that the
+    second derivative of log Psi(e^x) is positive; here strict convexity is proved. Lam is any real number.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system compared the formal statements with the informal theorem. No human expert has reviewed the
+    work, and it has not been peer reviewed.
+
+alignment:
+  namespace: FractionalBernoulli
+  statements:
+    - source: "Section 1, first partial result: the coefficient at the inner sphere is strictly log-convex in log a and blows up at both ends"
+      lean: "FractionalBernoulli.exists_normal_coefficient"
+      module: Solution
+      status: proved
+    - source: "Main theorem restricted to concentric balls K: 0, 1 or 2 solutions"
+      lean: "FractionalBernoulli.encard_concentricSolutions"
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."
